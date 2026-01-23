@@ -1,1 +1,529 @@
-/eclipse 132, 144, 155:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Super 6th Grade Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%, #000 100%);
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin: 10px 0 4px;
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e0f2fe;
+      text-shadow: 0 0 10px #0ea5e9;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 20px 22px 26px;
+      backdrop-filter: blur(10px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #0f172a 0, #020617 55%);
+      border-radius: 16px;
+      padding: 14px 16px 16px;
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 55%);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.2);
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      color: #a5f3fc;
+    }
+
+    .description {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      display: block;
+      margin: 4px 0 2px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.05s;
+    }
+
+    input:focus, select:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+      transform: translateY(-0.5px);
+    }
+
+    .btn {
+      margin-top: 4px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.55);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s;
+    }
+
+    .btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.7);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.6);
+    }
+
+    .result {
+      margin-top: 6px;
+      padding: 6px 8px;
+      min-height: 24px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(75, 85, 99, 0.9);
+      font-size: 0.85rem;
+      color: #e0f2fe;
+      white-space: pre-line;
+    }
+
+    .formula-text {
+      font-size: 0.72rem;
+      color: #6b7280;
+      margin-top: 2px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    .tagline {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Super Calculator</h1>
+  <h2>Grade 6 • Averages & More</h2>
+  <p class="tagline">Type your numbers, click the button, and let the calculator do the thinking.</p>
+
+  <div class="container">
+    <div class="grid">
+      <!-- AVERAGES & NUMBER SETS -->
+      <div class="card" id="card-averages">
+        <div class="card-title">
+          Averages & Stats
+          <span class="pill">Numbers</span>
+        </div>
+        <p class="description">Find mean (average), median, mode, and range of a list of numbers.</p>
+
+        <label>Numbers (separate with commas)</label>
+        <input id="numsInput" placeholder="Example: 5, 7, 3, 10, 5" />
+
+        <button class="btn" onclick="calculateStats()">Calculate</button>
+
+        <div class="result" id="statsResult"></div>
+        <div class="formula-text">
+          Mean = (sum of numbers) ÷ (how many numbers)
+          Median = middle value when ordered
+          Mode = number that appears the most
+          Range = largest − smallest
+        </div>
+      </div>
+
+      <!-- FRACTIONS & DECIMALS -->
+      <div class="card" id="card-fractions">
+        <div class="card-title">
+          Fractions & Decimals
+          <span class="pill">Conversions</span>
+        </div>
+        <p class="description">Convert between fractions, decimals, and percents.</p>
+
+        <label>Fraction to decimal</label>
+        <div style="display:flex; gap:6px;">
+          <input id="fracNum" placeholder="numerator" />
+          <input id="fracDen" placeholder="denominator" />
+        </div>
+
+        <label>Decimal to percent</label>
+        <input id="decToPerc" placeholder="Example: 0.37" />
+
+        <label>Percent to decimal</label>
+        <input id="percToDec" placeholder="Example: 45% or 45" />
+
+        <button class="btn" onclick="convertFractionsDecimals()">Convert</button>
+
+        <div class="result" id="fracDecResult"></div>
+        <div class="formula-text">
+          fraction → decimal: numerator ÷ denominator
+          decimal → percent: decimal × 100
+          percent → decimal: percent ÷ 100
+        </div>
+      </div>
+
+      <!-- PERCENT & RATIO -->
+      <div class="card" id="card-percent">
+        <div class="card-title">
+          Percent & Ratio
+          <span class="pill">Compare</span>
+        </div>
+        <p class="description">Work with percents and simplify ratios.</p>
+
+        <label>Find percent of a number</label>
+        <div style="display:flex; gap:6px;">
+          <input id="percentValue" placeholder="percent (e.g. 25)" />
+          <input id="percentWhole" placeholder="whole (e.g. 80)" />
+        </div>
+
+        <label>Percent change</label>
+        <div style="display:flex; gap:6px;">
+          <input id="originalVal" placeholder="original" />
+          <input id="newVal" placeholder="new" />
+        </div>
+
+        <label>Ratio (a : b)</label>
+        <div style="display:flex; gap:6px;">
+          <input id="ratioA" placeholder="a" />
+          <input id="ratioB" placeholder="b" />
+        </div>
+
+        <button class="btn" onclick="percentAndRatio()">Solve</button>
+
+        <div class="result" id="percentResult"></div>
+        <div class="formula-text">
+          part of whole = (percent ÷ 100) × whole
+          percent change = (difference ÷ original) × 100
+          simplify ratio by dividing both sides by GCF
+        </div>
+      </div>
+
+      <!-- GEOMETRY -->
+      <div class="card" id="card-geometry">
+        <div class="card-title">
+          Geometry
+          <span class="pill">Shapes</span>
+        </div>
+        <p class="description">Find perimeter, area, and circle measurements.</p>
+
+        <label>Rectangle (length & width)</label>
+        <div style="display:flex; gap:6px;">
+          <input id="rectL" placeholder="length" />
+          <input id="rectW" placeholder="width" />
+        </div>
+
+        <label>Triangle (base & height)</label>
+        <div style="display:flex; gap:6px;">
+          <input id="triB" placeholder="base" />
+          <input id="triH" placeholder="height" />
+        </div>
+
+        <label>Circle (radius)</label>
+        <input id="circleR" placeholder="radius" />
+
+        <button class="btn" onclick="geometryCalcs()">Calculate</button>
+
+        <div class="result" id="geoResult"></div>
+        <div class="formula-text">
+          Rectangle: P = 2(l + w), A = l × w
+          Triangle: A = (b × h) ÷ 2
+          Circle: C = 2πr, A = πr²  (use π ≈ 3.14)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Helper to safely parse numbers
+    function toNumber(value) {
+      const n = Number(value);
+      return Number.isFinite(n) ? n : NaN;
+    }
+
+    // 1) AVERAGES & STATS
+    function calculateStats() {
+      const input = document.getElementById('numsInput').value;
+      const out = document.getElementById('statsResult');
+
+      if (!input.trim()) {
+        out.textContent = 'Please enter at least one number.';
+        return;
+      }
+
+      const nums = input
+        .split(',')
+        .map(x => x.trim())
+        .filter(x => x.length > 0)
+        .map(toNumber)
+        .filter(n => !Number.isNaN(n));
+
+      if (nums.length === 0) {
+        out.textContent = 'No valid numbers found. Use commas between numbers.';
+        return;
+      }
+
+      // Mean
+      const sum = nums.reduce((a, b) => a + b, 0);
+      const mean = sum / nums.length;
+
+      // Median
+      const sorted = [...nums].sort((a, b) => a - b);
+      let median;
+      if (sorted.length % 2 === 1) {
+        median = sorted[(sorted.length - 1) / 2];
+      } else {
+        const mid1 = sorted[sorted.length / 2 - 1];
+        const mid2 = sorted[sorted.length / 2];
+        median = (mid1 + mid2) / 2;
+      }
+
+      // Mode
+      const freq = {};
+      sorted.forEach(n => {
+        freq[n] = (freq[n] || 0) + 1;
+      });
+      const maxCount = Math.max(...Object.values(freq));
+      const modes = Object.keys(freq)
+        .filter(k => freq[k] === maxCount)
+        .map(Number);
+      const modeText = modes.length === sorted.length ? 'No mode (all appear equally).' : modes.join(', ');
+
+      // Range
+      const min = sorted[0];
+      const max = sorted[sorted.length - 1];
+      const range = max - min;
+
+      out.textContent =
+        `Numbers: [${sorted.join(', ')}]
+Mean: ${mean.toFixed(2)}
+Median: ${median}
+Mode: ${modeText}
+Range: ${range} (max ${max} − min ${min})`;
+    }
+
+    // 2) FRACTIONS & DECIMALS
+    function convertFractionsDecimals() {
+      const num = toNumber(document.getElementById('fracNum').value);
+      const den = toNumber(document.getElementById('fracDen').value);
+      const decToPerc = toNumber(document.getElementById('decToPerc').value);
+      const percStr = document.getElementById('percToDec').value.trim();
+      const out = document.getElementById('fracDecResult');
+
+      let lines = [];
+
+      if (!Number.isNaN(num) && !Number.isNaN(den) && den !== 0) {
+        const decimal = num / den;
+        lines.push(`Fraction to decimal: ${num}/${den} = ${decimal.toFixed(4)}`);
+      }
+
+      if (!Number.isNaN(decToPerc)) {
+        const percent = decToPerc * 100;
+        lines.push(`Decimal to percent: ${decToPerc} = ${percent.toFixed(2)}%`);
+      }
+
+      if (percStr) {
+        const clean = percStr.endsWith('%') ? percStr.slice(0, -1) : percStr;
+        const percVal = toNumber(clean);
+        if (!Number.isNaN(percVal)) {
+          const decimal = percVal / 100;
+          lines.push(`Percent to decimal: ${percVal}% = ${decimal}`);
+        }
+      }
+
+      if (lines.length === 0) {
+        out.textContent = 'Please fill in at least one set of boxes.';
+      } else {
+        out.textContent = lines.join('\n');
+      }
+    }
+
+    // Greatest Common Factor helper
+    function gcf(a, b) {
+      a = Math.abs(a);
+      b = Math.abs(b);
+      while (b !== 0) {
+        const t = b;
+        b = a % b;
+        a = t;
+      }
+      return a || 1;
+    }
+
+    // 3) PERCENT & RATIO
+    function percentAndRatio() {
+      const percentValue = toNumber(document.getElementById('percentValue').value);
+      const percentWhole = toNumber(document.getElementById('percentWhole').value);
+      const originalVal = toNumber(document.getElementById('originalVal').value);
+      const newVal = toNumber(document.getElementById('newVal').value);
+      const ratioA = toNumber(document.getElementById('ratioA').value);
+      const ratioB = toNumber(document.getElementById('ratioB').value);
+      const out = document.getElementById('percentResult');
+
+      let lines = [];
+
+      // Percent of a number
+      if (!Number.isNaN(percentValue) && !Number.isNaN(percentWhole)) {
+        const part = (percentValue / 100) * percentWhole;
+        lines.push(`${percentValue}% of ${percentWhole} = ${part}`);
+      }
+
+      // Percent change
+      if (!Number.isNaN(originalVal) && !Number.isNaN(newVal) && originalVal !== 0) {
+        const difference = newVal - originalVal;
+        const percentChange = (difference / originalVal) * 100;
+        const direction = difference > 0 ? 'increase' : difference < 0 ? 'decrease' : 'no change';
+        lines.push(
+          `Percent change from ${originalVal} to ${newVal}:
+${percentChange.toFixed(2)}% (${direction})`
+        );
+      }
+
+      // Ratio simplifier
+      if (!Number.isNaN(ratioA) && !Number.isNaN(ratioB) && ratioA !== 0 && ratioB !== 0) {
+        const factor = gcf(ratioA, ratioB);
+        const simpleA = ratioA / factor;
+        const simpleB = ratioB / factor;
+        lines.push(`Ratio ${ratioA}:${ratioB} simplified = ${simpleA}:${simpleB}`);
+      }
+
+      if (lines.length === 0) {
+        out.textContent = 'Please fill in at least one line (percent or ratio).';
+      } else {
+        out.textContent = lines.join('\n\n');
+      }
+    }
+
+    // 4) GEOMETRY
+    function geometryCalcs() {
+      const rectL = toNumber(document.getElementById('rectL').value);
+      const rectW = toNumber(document.getElementById('rectW').value);
+      const triB = toNumber(document.getElementById('triB').value);
+      const triH = toNumber(document.getElementById('triH').value);
+      const circleR = toNumber(document.getElementById('circleR').value);
+      const out = document.getElementById('geoResult');
+
+      const PI = 3.14; // good for 6th grade level
+      let lines = [];
+
+      // Rectangle
+      if (!Number.isNaN(rectL) && !Number.isNaN(rectW)) {
+        const perimeter = 2 * (rectL + rectW);
+        const area = rectL * rectW;
+        lines.push(`Rectangle: P = 2(l + w) = ${perimeter}, A = l × w = ${area}`);
+      }
+
+      // Triangle
+      if (!Number.isNaN(triB) && !Number.isNaN(triH)) {
+        const areaTri = (triB * triH) / 2;
+        lines.push(`Triangle: A = (b × h) ÷ 2 = ${areaTri}`);
+      }
+
+      // Circle
+      if (!Number.isNaN(circleR)) {
+        const circumference = 2 * PI * circleR;
+        const areaCircle = PI * circleR * circleR;
+        lines.push(
+          `Circle (π ≈ ${PI}):
+C = 2πr = ${circumference.toFixed(2)}
+A = πr² = ${areaCircle.toFixed(2)}`
+        );
+      }
+
+      if (lines.length === 0) {
+        out.textContent = 'Please enter at least one shape measurement.';
+      } else {
+        out.textContent = lines.join('\n\n');
+      }
+    }
+  </script>
+</body>
+</html>
