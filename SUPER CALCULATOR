@@ -28,6 +28,7 @@
       color: #e0f2fe;
       text-shadow: 0 0 10px #0ea5e9;
     }
+<p>By Hardik Navalakha and Prem Anagani</p>
 
     h2 {
       margin: 0 0 20px;
